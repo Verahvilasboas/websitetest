@@ -50,7 +50,7 @@ lojaDress/
 
 /* 
 //sumario
-
+ 
 //1 - npm init -y
 2 - cd API
 3 - CORRER O TEST NO TERMINAL (Para que serve:
@@ -62,7 +62,8 @@ O server.js vai usar o data.js. Se fosse direta ao servidor e algo falhasse, nã
 
 para ver o detalhe dos vestidos:
 
-node -e "console.log(require('./data.js').dresses)”
+
+node -e "console.log(require('./data.js'))"
 
 so os nomes dos vestidos
 node -e "console.log(require('./data.js').dresses.map(d => d.name))"
