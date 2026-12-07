@@ -54,7 +54,7 @@ lojaDress/
 //1 - npm init -y
 2 - cd API
 3 - CORRER O TEST NO TERMINAL (Para que serve:
-O server.js vai usar o data.js. Se fosses direta ao servidor e algo falhasse, não sabias se o erro estava no server.js ou no data.js. Testando primeiro o data.js sozinho, ficas a saber que essa peça está boa. Se depois algo falhar, o problema só pode estar no servidor.)
+O server.js vai usar o data.js. Se fosse direta ao servidor e algo falhasse, não sabia se o erro estava no server.js ou no data.js. Testando primeiro o data.js sozinho, fica a saber que essa peça está boa. Se depois algo falhar, o problema só pode estar no servidor.)
 
 //para ver as cores:
 
