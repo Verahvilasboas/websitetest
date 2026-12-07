@@ -104,7 +104,7 @@ server.listen(4000, () => {
   console.log('Servidor a correr em http://localhost:4000');
 });
 
-
+node server.js
 
 depois temos de correr "node server.js”
 
@@ -142,7 +142,11 @@ mas se manter o anterior convem  correr isto
 
 //      lsof -ti :4000 | xargs kill
 
+ O comando  (lsof -ti :4000 | xargs kill) apanha todos os programas ligados à porta, incluindo o Chrome. Pode ter fechado o browser ou ligações dele sem querere. Usae antes esta versão, que só apanha o programa que está a escutar a porta, ou seja, o servidor:
 
+lsof -ti tcp:4000 -sTCP:LISTEN | xargs kill
+
+De onde vêm estes servidores esquecidos: quando fechas o VS Code ou um terminal sem fazer Ctrl + C, o servidor às vezes continua a correr em segundo plano. Para não acontecer, habitua-te a parar sempre a API com Ctrl + C antes de fechar.
 
 http://localhost:4000/dresses
 
