@@ -75,5 +75,17 @@ const dresses = [
     colors: [COLORS.BEIGE, COLORS.BLACK],
     image: '/images/milano.jpg', bg: BG.SAND,
   },
-  {
-    id: 7, name: 'Dress lisboa', price: 250, stock: 7, isNew: true,
+{
+  id: 7,
+  name: 'Dress lisboa',
+  price: 250,
+  stock: 7,
+  isNew: true,
+  categories: ['midi', 'satin'],
+  sizes: ['XS', 'S', 'M', 'L'],
+  style: 'Party',
+  colors: [COLORS.RED, COLORS.BLACK],
+  image: '/images/lisboa.jpg',
+  bg: BG.BLACK,
+},
+];
