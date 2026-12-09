@@ -189,8 +189,6 @@ const emptyFilters = {
 
 ele tem de sair porque agora vai passar a existir dentro do componente depois de chegar da api, 
 
-e depois na funcao do. shopPage , mudar para shop content deixa de ser export default function porque deixa de ser o componente principla da pagina e mudamos para o apenas shopContent, usamos dentro das chavetar ({}) sao as props -> os 5 arrays que chegam vindos da Api 
-
 
 mas temos de criar a nova export default function para shoPage 
 

@@ -1,5 +1,8 @@
 
 import { useState } from 'react';
+
+
+// para a API, O painel de filtros guardava o hex da cor escolhida ('#111111'), mas os vestidos passaram a ter nomes ('Black'). Troquei color.hex por color.name
  
 // FilterPanel.js — painel de filtros que abre do lado DIREITO,
 // com grupos numerados (|01| Sort by, |02| Colour...) e "Close" sempre visível.

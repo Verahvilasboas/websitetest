@@ -48,6 +48,7 @@ export default function ProductCard({ dress, stockLeft, onAdd, colorOptions }) {
       {dress.colors.length > 1 && (
         <div className="swatches">
           {dress.colors.map((color) => (
+// para a API, O painel de filtros guardava o hex da cor escolhida ('#111111'), mas os vestidos passaram a ter nomes ('Black'). Troquei color.hex por color.name
 <span key={color} style={{ background: getHex(color, colorOptions) }} />
           ))}
         </div>
