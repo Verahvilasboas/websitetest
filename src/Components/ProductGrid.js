@@ -7,17 +7,23 @@ export default function ProductGrid({ dresses, view, getStockLeft, onAdd, colorO
     return <p className="empty">No results</p>;
   }
 
+  // Recebe um vestido e devolve o cartão desse vestido
+  function banana(dress) {
+    return (
+      <ProductCard
+        key={dress.id}
+        dress={dress}
+        stockLeft={getStockLeft(dress)}
+        onAdd={onAdd}
+        colorOptions={colorOptions}
+      />
+    );
+  }
+
   return (
     <section className={`grid view-${view}`}>
-      {dresses.map((dress) => (
-        <ProductCard
-          key={dress.id}
-          dress={dress}
-          stockLeft={getStockLeft(dress)}
-          onAdd={onAdd}
-          colorOptions={colorOptions}
-        />
-      ))}
+      {dresses.map(banana)}
     </section>
   );
 }
+// fazer o boneco no paint, de pc para data.js. entender todos as passagens que levam o valor do meu data.js para o meu pc.
