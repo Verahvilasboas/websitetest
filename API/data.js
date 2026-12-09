@@ -75,17 +75,43 @@ const dresses = [
     colors: [COLORS.BEIGE, COLORS.BLACK],
     image: '/images/milano.jpg', bg: BG.SAND,
   },
-{
-  id: 7,
-  name: 'Dress lisboa',
-  price: 250,
-  stock: 7,
-  isNew: true,
-  categories: ['midi', 'satin'],
-  sizes: ['XS', 'S', 'M', 'L'],
-  style: 'Party',
-  colors: [COLORS.RED, COLORS.BLACK],
-  image: '/images/lisboa.jpg',
-  bg: BG.BLACK,
-},
+  {
+    id: 7, name: 'Dress lisboa', price: 250, stock: 7, isNew: true,
+    categories: ['midi'], sizes: ['XS', 'S', 'M', 'L'], style: 'Basic',
+    colors: [COLORS.OLIVE, COLORS.BLACK],
+    image: '/images/lisbon.jpg', bg: BG.PINK,
+  },
+  {
+    id: 8, name: 'Dress porto', price: 120, stock: 2, isNew: false,
+    categories: ['mini', 'satin', 'second'], sizes: ['S'], style: 'Knitwear',
+    colors: [COLORS.WINE],
+    image: '/images/porto.jpg', bg: BG.COFFEE,
+  },
+  {
+    id: 9, name: 'Dress brasilia', price: 200, stock: 5, isNew: false,
+    categories: ['mini', 'satin', 'second'], sizes: ['S'], style: 'Knitwear',
+    colors: [COLORS.PLUM],
+    image: '/images/brasilia.jpg', bg: BG.COFFEE,
+  },
+  {
+    id: 10, name: 'Dress roma', price: 120, stock: 2, isNew: false,
+    categories: ['mini', 'satin'], sizes: ['S'], style: 'Knitwear',
+    colors: [COLORS.CHOCOLATE],
+    image: '/images/roma.jpg', bg: BG.COFFEE,
+  },
+  {
+    id: 11, name: 'Dress madrid', price: 500, stock: 2, isNew: false,
+    categories: ['mini', 'satin'], sizes: ['S'], style: 'Knitwear',
+    colors: [COLORS.CHOCOLATE],
+    image: '/images/madrid.jpg', bg: BG.COFFEE,
+  },
+  {
+    id: 12, name: 'Dress new york', price: 300, stock: 6, isNew: true,
+    categories: ['midi'], sizes: ['M', 'L'], style: 'Basic',
+    colors: [COLORS.BROWN, COLORS.BLACK, COLORS.BEIGE],
+    image: '/images/newyork.jpg', bg: BG.RUST,
+  },
 ];
+
+
+module.exports = { categories, colorOptions, sizeOptions, styleOptions, dresses };
