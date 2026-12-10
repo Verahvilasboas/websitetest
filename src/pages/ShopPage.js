@@ -50,8 +50,8 @@ export default function ShopPage() {
       fetch(`${API_URL}/styleOptions`).then((res) => res.json()),
       fetch(`${API_URL}/dresses`).then((res) => res.json()),
     ])
-      .then(([categories, colorOptions, sizeOptions, styleOptions, dresses]) => {
-        setData({ categories, colorOptions, sizeOptions, styleOptions, dresses });
+      .then(([categories, colorOptions, sizeOptions, styleOptions, vestidos]) => {
+        setData({ categories, colorOptions, sizeOptions, styleOptions, vestidos });
       })
 
 //Recebe as 5 respostas pela mesma ordem dos pedidos e guarda-as no estado data.js
@@ -68,9 +68,9 @@ export default function ShopPage() {
 }
 
 //2-> ShopContent
-function ShopContent({categories, colorOptions, sizeOptions,styleOptions, dresses}) { 
+function ShopContent({categories, colorOptions, sizeOptions,styleOptions, vestidos}) { 
 // map → só os preços; Math.min/max com "..." dá o mais barato e o mais caro
-const prices = dresses.map((d) => d.price);
+const prices = vestidos.map((d) => d.price);
 const MIN_PRICE = Math.min(...prices);
 const MAX_PRICE = Math.max(...prices);
 
@@ -94,7 +94,7 @@ const emptyFilters = {
     dress.stock - bag.filter((id) => id === dress.id).length;
 
   // quero ver um filter → categoria, pesquisa, preço, cores, tamanhos e estilo
-  const filteredDresses = dresses
+  const filteredDresses = vestidos
     .filter((d) => activeCategory === 'all' || d.categories.includes(activeCategory))
     .filter((d) => d.name.toLowerCase().includes(search.trim().toLowerCase()))
     .filter((d) => d.price >= filters.priceMin && d.price <= filters.priceMax)
@@ -104,7 +104,7 @@ const emptyFilters = {
     .filter((d) => filters.styles.length === 0 || filters.styles.includes(d.style));
 
   // sort → ordena (usamos [...] para não mexer no array original)
-  const sortedDresses = [...filteredDresses].sort((a, b) => {
+  const sortedVestidos = [...filteredDresses].sort((a, b) => {
     if (filters.sortBy === 'asc') return a.price - b.price;
     if (filters.sortBy === 'desc') return b.price - a.price;
     if (filters.sortBy === 'new') return Number(b.isNew) - Number(a.isNew);
@@ -121,14 +121,14 @@ const emptyFilters = {
 
   // find → vai buscar o vestido pelo id antes de o pôr no saco
   const addToBag = (id) => {
-    const dress = dresses.find((d) => d.id === id);
+    const dress = vestidos.find((d) => d.id === id);
     if (dress && getStockLeft(dress) > 0) {
       setBag([...bag, id]);
     }
   };
 
   // some → há alguma peça quase esgotada nesta lista?
-  const hasFewItemsLeft = sortedDresses.some((d) => {
+  const hasFewItemsLeft = sortedVestidos.some((d) => {
     const left = getStockLeft(d);
     return left > 0 && left <= 3;
   });
@@ -136,7 +136,7 @@ const emptyFilters = {
   // forEach → soma o total do saco
   let bagTotal = 0;
   bag.forEach((id) => {
-    bagTotal += dresses.find((d) => d.id === id).price;
+    bagTotal += vestidos.find((d) => d.id === id).price;
   });
 
   return (
@@ -154,13 +154,13 @@ const emptyFilters = {
 
       <main className="content">
         <div className="status">
-          <span>{sortedDresses.length} items</span>
+          <span>{sortedVestidos.length} items</span>
           {hasFewItemsLeft && <span>Some items are almost sold out</span>}
           {bag.length > 0 && <span>Bag total: {bagTotal.toFixed(2)} EUR</span>}
         </div>
 
         <ProductGrid
-          dresses={sortedDresses}
+          vestidos={sortedVestidos}
           view={view}
           getStockLeft={getStockLeft}
           onAdd={addToBag}
@@ -188,7 +188,7 @@ const emptyFilters = {
         filters={filters}
         onChange={setFilters}
         onClear={() => setFilters(emptyFilters)}
-        resultCount={sortedDresses.length}
+        resultCount={sortedVestidos.length}
       />
     </div>
 

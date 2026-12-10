@@ -44,7 +44,7 @@ const sizeOptions = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
 const styleOptions = ['Basic', 'Party', 'Knitwear'];
 
 // 4. Os vestidos: cores com COLORS, fundos com BG
-const dresses = [
+const vestidos = [
   {
     id: 1, name: 'Dress paris', price: 100, stock: 8, isNew: true,
     categories: ['midi', 'satin'], sizes: ['XS', 'S', 'M'], style: 'Party',
@@ -114,4 +114,4 @@ const dresses = [
 ];
 
 
-module.exports = { categories, colorOptions, sizeOptions, styleOptions, dresses };
+module.exports = { categories, colorOptions, sizeOptions, styleOptions, vestidos };
