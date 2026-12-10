@@ -21,10 +21,12 @@ const emptyFilters = {
   priceMin: MIN_PRICE,
   priceMax: MAX_PRICE,
 };
+
   const [activeCategory, setActiveCategory] = useState('all');
   const [search, setSearch] = useState('');
   const [view, setView] = useState(3);
   const [bag, setBag] = useState([]); // ids dos vestidos no saco
+const [bagOpen, setBagOpen] = useState(false); // o saco esta aberto?
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [filters, setFilters] = useState(emptyFilters);
 
@@ -77,7 +79,7 @@ const emptyFilters = {
   bag.forEach((id) => {
     bagTotal += vestidos.find((d) => d.id === id).price;
   });
-
+console.log('bagOpen', bagOpen);
   return (
     <div className="shop">
       <Sidebar
@@ -112,6 +114,7 @@ const emptyFilters = {
         onSearch={setSearch}
         bagCount={bag.length}
         userName="Vera"
+        onOpenBag={() => setBagOpen(!bagOpen)}
       />
 
       <FilterPanel

@@ -1,6 +1,6 @@
 // Coluna da direita: pesquisa sublinhada, saco, conta e ajuda
 
-export default function TopRight({ search, onSearch , userName , bagCount}) {
+export default function TopRight({ search, onSearch , userName , bagCount, onOpenBag}) {
   return (
 //search
     <aside className="top-right">
@@ -13,7 +13,7 @@ export default function TopRight({ search, onSearch , userName , bagCount}) {
 
       <div className="account">
   <button>{userName}</button>
-        <button>
+        <button onClick={onOpenBag}>
           Bag <span className="bag-count">{bagCount}</span>
         </button>
     
