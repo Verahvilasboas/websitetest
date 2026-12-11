@@ -3,8 +3,11 @@ import { useState } from 'react';
 import Sidebar from '../Components/SideBar';
 import TopRight from '../Components/TopRight';
 import ProductGrid from '../Components/ProductGrid';
-import FilterPanel from '../Components/FilterPanel';        
+import FilterPanel from '../Components/FilterPanel';    
+import BagPanel from '../Components/BagPanel';    
+
 export default ShopContent;
+
 
 //2-> ShopContent
 function ShopContent({categories, colorOptions, sizeOptions,styleOptions, vestidos}) { 
