@@ -1,7 +1,7 @@
 const http = require('http');
 
 // Ir buscar os dados ao data.js
-const { categories, colorOptions, sizeOptions, styleOptions, dresses } = require('./data.js');
+const { categories, colorOptions, sizeOptions, styleOptions, vestidos } = require('./data.js');
 
 const server = http.createServer((req, res) => {
   // CORS: Cross-Origin Resource Sharing, ou seja, "partilha de recursos entre origens diferentes". deixa o React (porta 3000) pedir dados a esta API // A regra do browser: por segurança, uma página não pode ir buscar dados a outra origem, 
@@ -15,7 +15,7 @@ const server = http.createServer((req, res) => {
 
   if (req.url === '/dresses') {
     res.writeHead(200, { 'Content-Type': 'application/json' });
-    res.end(JSON.stringify(dresses));
+    res.end(JSON.stringify(vestidos));
   } else if (req.url === '/categories') {
     res.writeHead(200, { 'Content-Type': 'application/json' });
     res.end(JSON.stringify(categories));
