@@ -82,7 +82,34 @@ const [bagOpen, setBagOpen] = useState(false); // o saco esta aberto?
   bag.forEach((id) => {
     bagTotal += vestidos.find((d) => d.id === id).price;
   });
+
+
+
+const [orderDone, setOrderDone] = useState(false); // a compra já foi feita?
+
+
+// Saco agrupado: uma linha por vestido, com a quantidade
+const bagItems = [...new Set(bag)].map((id) => ({
+  dress: vestidos.find((d) => d.id === id),
+  qty: bag.filter((x) => x === id).length,
+}));
+
+
+// remove UMA unidade desse vestido do saco
+const removeFromBag = (id) => {
+  const index = bag.indexOf(id);
+  setBag(bag.filter((_, position) => position !== index));
+};
+// finalizar compra: esvazia o saco e mostra o agradecimento
+const checkout = () => {
+  setBag([]);
+  setOrderDone(true);
+};
+
 console.log('bagOpen', bagOpen);
+
+
+
   return (
     <div className="shop">
       <Sidebar
@@ -139,7 +166,15 @@ console.log('bagOpen', bagOpen);
 
 <BagPanel
   isOpen={bagOpen}
-  onClose={() => setBagOpen(false)}
+  onClose={() => {
+    setBagOpen(false);
+    setOrderDone(false);
+  }}
+  items={bagItems}
+  total={bagTotal}
+  onRemove={removeFromBag}
+  onCheckout={checkout}
+  orderDone={orderDone}
 />
 
     </div>
