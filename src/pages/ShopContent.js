@@ -135,7 +135,16 @@ console.log('bagOpen', bagOpen);
         onClear={() => setFilters(emptyFilters)}
         resultCount={sortedVestidos.length}
       />
+
+
+<BagPanel
+  isOpen={bagOpen}
+  onClose={() => setBagOpen(false)}
+/>
+
     </div>
+
+
 
 
   );
