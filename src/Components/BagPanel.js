@@ -47,10 +47,10 @@ export default function BagPanel({
   return (
     <aside
       className="bag-panel"
-      style={{ position: 'fixed', top: 0, right: 0, width: 380, height: '100vh', background: 'white', borderLeft: '1px solid black', padding: 24, zIndex: 10, overflowY: 'auto', textTransform: 'uppercase', fontSize: 12 }}
+      style={{ position: 'fixed', top: 0, right: 0, width: 520, height: '100vh', background: 'white', borderLeft: '1px solid black', padding: 24, zIndex: 10, overflowY: 'auto', textTransform: 'uppercase', fontSize: 14 }}
     >
       <div style={{ ...row, justifyContent: 'space-between' }}>
-        <h2 style={{ margin: 0, fontSize: 14 }}>Cesto ({items.reduce((sum, item) => sum + item.qty, 0)})</h2>
+        <h2 style={{ margin: 0, fontSize: 16 }}> Bag ({items.reduce((sum, item) => sum + item.qty, 0)})</h2>
         <button onClick={onClose} style={linkButton} aria-label="Fechar">✕</button>
       </div>
 
@@ -67,7 +67,7 @@ export default function BagPanel({
                 <img
                   src={item.dress.image}
                   alt={item.dress.name}
-                  style={{ width: 80, height: 107, objectFit: 'cover', background: item.dress.bg }}
+                  style={{ width: 140, height: 187, objectFit: 'cover', background: item.dress.bg }}
                 />
 
                 <div style={{ flex: 1 }}>
@@ -134,7 +134,7 @@ export default function BagPanel({
       {/* Talvez te interesse */}
       {!orderDone && suggestions.length > 0 && (
         <>
-          <h3 style={{ fontSize: 12, fontWeight: 400 }}>Talvez te interesse</h3>
+          <h3 style={{ fontSize: 16, fontWeight: 400 }}>Talvez te interesse</h3>
           <ul style={{ listStyle: 'none', padding: 0 }}>
             {suggestions.map((dress) => (
               <li key={dress.id} style={{ ...row, justifyContent: 'space-between', marginBottom: 12 }}>
