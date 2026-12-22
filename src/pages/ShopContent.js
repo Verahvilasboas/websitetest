@@ -1,44 +1,45 @@
-
+// O ShopContent desenha a loja. Recebe os dados da API (do ShopPage) por props.
 import { useState } from 'react';
 import Sidebar from '../Components/SideBar';
 import TopRight from '../Components/TopRight';
 import ProductGrid from '../Components/ProductGrid';
-import FilterPanel from '../Components/FilterPanel';    
-import BagPanel from '../Components/BagPanel';    
+import FilterPanel from '../Components/FilterPanel';
+import BagPanel from '../Components/BagPanel';
 
-export default ShopContent;
+export default function ShopContent({ categories, colorOptions, sizeOptions, styleOptions, vestidos }) {
+  // ---------- Preços (para o filtro de preço) ----------
+  // map → só os preços; Math.min/max com "..." dá o mais barato e o mais caro
+  const prices = vestidos.map((d) => d.price);
+  const MIN_PRICE = Math.min(...prices);
+  const MAX_PRICE = Math.max(...prices);
 
+  const emptyFilters = {
+    sortBy: 'none',
+    colors: [],
+    sizes: [],
+    styles: [],
+    priceMin: MIN_PRICE,
+    priceMax: MAX_PRICE,
+  };
 
-//2-> ShopContent
-function ShopContent({categories, colorOptions, sizeOptions,styleOptions, vestidos}) { 
-// map → só os preços; Math.min/max com "..." dá o mais barato e o mais caro
-const prices = vestidos.map((d) => d.price);
-const MIN_PRICE = Math.min(...prices);
-const MAX_PRICE = Math.max(...prices);
-
-const emptyFilters = {
-  sortBy: 'none',
-  colors: [],
-  sizes: [],
-  styles: [],
-  priceMin: MIN_PRICE,
-  priceMax: MAX_PRICE,
-};
-
+  // ---------- Estados ----------
   const [activeCategory, setActiveCategory] = useState('all');
   const [search, setSearch] = useState('');
   const [view, setView] = useState(3);
   const [bag, setBag] = useState([]); // ids dos vestidos no saco
-const [bagOpen, setBagOpen] = useState(false); // o saco esta aberto?
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [filters, setFilters] = useState(emptyFilters);
+  const [bagOpen, setBagOpen] = useState(false); // o saco está aberto?
+  const [orderDone, setOrderDone] = useState(false); // a compra já foi feita?
 
+  // ---------- Stock ----------
   // quantas peças ainda há (stock menos as que já estão no saco)
   const getStockLeft = (dress) =>
     dress.stock - bag.filter((id) => id === dress.id).length;
 
-  // quero ver um filter → categoria, pesquisa, preço, cores, tamanhos e estilo
-  const filteredDresses = vestidos
+  // ---------- Filtros e ordenação ----------
+  // filter → categoria, pesquisa, preço, cores, tamanhos e estilo
+  const filteredVestidos = vestidos
     .filter((d) => activeCategory === 'all' || d.categories.includes(activeCategory))
     .filter((d) => d.name.toLowerCase().includes(search.trim().toLowerCase()))
     .filter((d) => d.price >= filters.priceMin && d.price <= filters.priceMax)
@@ -48,7 +49,7 @@ const [bagOpen, setBagOpen] = useState(false); // o saco esta aberto?
     .filter((d) => filters.styles.length === 0 || filters.styles.includes(d.style));
 
   // sort → ordena (usamos [...] para não mexer no array original)
-  const sortedVestidos = [...filteredDresses].sort((a, b) => {
+  const sortedVestidos = [...filteredVestidos].sort((a, b) => {
     if (filters.sortBy === 'asc') return a.price - b.price;
     if (filters.sortBy === 'desc') return b.price - a.price;
     if (filters.sortBy === 'new') return Number(b.isNew) - Number(a.isNew);
@@ -63,6 +64,13 @@ const [bagOpen, setBagOpen] = useState(false); // o saco esta aberto?
     filters.styles.length +
     (filters.priceMin !== MIN_PRICE || filters.priceMax !== MAX_PRICE ? 1 : 0);
 
+  // some → há alguma peça quase esgotada nesta lista?
+  const hasFewItemsLeft = sortedVestidos.some((d) => {
+    const left = getStockLeft(d);
+    return left > 0 && left <= 3;
+  });
+
+  // ---------- Cesto: ações ----------
   // find → vai buscar o vestido pelo id antes de o pôr no saco
   const addToBag = (id) => {
     const dress = vestidos.find((d) => d.id === id);
@@ -71,45 +79,41 @@ const [bagOpen, setBagOpen] = useState(false); // o saco esta aberto?
     }
   };
 
-  // some → há alguma peça quase esgotada nesta lista?
-  const hasFewItemsLeft = sortedVestidos.some((d) => {
-    const left = getStockLeft(d);
-    return left > 0 && left <= 3;
-  });
+  // remove UMA unidade desse vestido
+  const removeFromBag = (id) => {
+    const index = bag.indexOf(id);
+    setBag(bag.filter((_, position) => position !== index));
+  };
 
+  // Eliminar: tira TODAS as unidades desse vestido
+  const removeAll = (id) => {
+    setBag(bag.filter((x) => x !== id));
+  };
+
+  // Continuar: compra só os selecionados; os outros ficam no saco
+  const checkout = (ids, isGift) => {
+    console.log('Encomenda:', ids, 'Presente:', isGift);
+    setBag(bag.filter((id) => !ids.includes(id)));
+    setOrderDone(true);
+  };
+
+  // ---------- Cesto: dados calculados ----------
   // forEach → soma o total do saco
   let bagTotal = 0;
   bag.forEach((id) => {
     bagTotal += vestidos.find((d) => d.id === id).price;
   });
 
+  // saco agrupado: uma linha por vestido, com a quantidade
+  const bagItems = [...new Set(bag)].map((id) => ({
+    dress: vestidos.find((d) => d.id === id),
+    qty: bag.filter((x) => x === id).length,
+  }));
 
+  // Talvez te interesse: 3 vestidos que ainda não estão no saco
+  const suggestions = vestidos.filter((d) => !bag.includes(d.id)).slice(0, 3);
 
-const [orderDone, setOrderDone] = useState(false); // a compra já foi feita?
-
-
-// Saco agrupado: uma linha por vestido, com a quantidade
-const bagItems = [...new Set(bag)].map((id) => ({
-  dress: vestidos.find((d) => d.id === id),
-  qty: bag.filter((x) => x === id).length,
-}));
-
-
-// remove UMA unidade desse vestido do saco
-const removeFromBag = (id) => {
-  const index = bag.indexOf(id);
-  setBag(bag.filter((_, position) => position !== index));
-};
-// finalizar compra: esvazia o saco e mostra o agradecimento
-const checkout = () => {
-  setBag([]);
-  setOrderDone(true);
-};
-
-console.log('bagOpen', bagOpen);
-
-
-
+  // ---------- O que se desenha ----------
   return (
     <div className="shop">
       <Sidebar
@@ -163,24 +167,21 @@ console.log('bagOpen', bagOpen);
         resultCount={sortedVestidos.length}
       />
 
-
-<BagPanel
-  isOpen={bagOpen}
-  onClose={() => {
-    setBagOpen(false);
-    setOrderDone(false);
-  }}
-  items={bagItems}
-  total={bagTotal}
-  onRemove={removeFromBag}
-  onCheckout={checkout}
-  orderDone={orderDone}
-/>
-
+      <BagPanel
+        isOpen={bagOpen}
+        onClose={() => {
+          setBagOpen(false);
+          setOrderDone(false);
+        }}
+        items={bagItems}
+        suggestions={suggestions}
+        onAdd={addToBag}
+        onRemove={removeFromBag}
+        onRemoveAll={removeAll}
+        onCheckout={checkout}
+        getStockLeft={getStockLeft}
+        orderDone={orderDone}
+      />
     </div>
-
-
-
-
   );
 }

@@ -2,7 +2,8 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import HomePage from './pages/HomePage';
 import ShopPage from './pages/ShopPage';
-import Footer from './Components/Footer';
+import Footer from './Components/Footer'; 
+//import './styles.css';
  
 // App.js — decide que página mostrar consoante o endereço (URL).
 // BrowserRouter → liga o "GPS" do site
